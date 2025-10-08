@@ -1,0 +1,31 @@
+<p>product works!</p>
+<h1>PRODUCT DATA</h1>
+
+<button (click)="getAllProducts()">Get All Products</button>
+
+<table border="1">
+  <thead>
+    <tr>
+      <th>Id</th>
+      <th>Title</th>
+      <th>Price</th>
+      <th>Description</th>
+      <th>Category</th>
+      <th>Image</th>
+      <th>Rating</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (product of products; track product.id) {
+      <tr>
+        <td>{{ product.id }}</td>
+        <td>{{ uppercase | product.title }}</td>
+        <td>{{  currency:'$' | product.price}}</td>
+        <td>{{ slice:0:30 | product.description }}</td>
+        <td>{{ product.category }}</td>
+        <td><img [src]="product.image" width="50" height="50"></td>
+        <td>{{ product.rating.rate }}</td>
+      </tr>
+    }
+  </tbody>
+</table>
